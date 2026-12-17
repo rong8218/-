@@ -2,9 +2,10 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>社會情緒訓練 黑白版</title>
+<meta name="claude:search" content="一件黑白手繪風格的互動作品，跟著一個大四學生從九月走到二月，在訊息、通知和選擇之間面對有解與沒有解的問題。玩家每章用滑桿說出自己有多在意、選擇怎麼面對，最後得到一張不下結論的整理：這一次比較像哪一種樣子，以及每章在意程度的變化。像一段文字冒險或互動小說。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Iansui&display=swap">
 <style>
 /* Layout: a single phone-width chat column; the log fades with each loop while the unanswered question stays pinned at full strength above the choices. */
 :root{
@@ -32,10 +33,9 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outl
 .screen{height:100%;overflow-y:auto}
 .screen,.log,.dock{scrollbar-width:none}
 .screen::-webkit-scrollbar,.log::-webkit-scrollbar,.dock::-webkit-scrollbar{display:none}
-.wrap{max-width:480px;margin:0 auto;padding-inline:16px}
+.wrap{max-width:460px;margin:0 auto;padding-inline:max(clamp(48px,13vw,64px),env(safe-area-inset-left,0px)) max(clamp(48px,13vw,64px),env(safe-area-inset-right,0px))}
 
 /* Intro */
-.intro .wrap{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-block:40px}
 .intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,9vw,40px);line-height:1.25;margin:0;text-wrap:balance}
 .intro p{margin:0;max-width:34em}
 .intro .lede{font-family:var(--serif);font-size:17px}
@@ -46,14 +46,24 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outl
 .btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:12px 28px;font-weight:500;align-self:flex-start}
 
 /* App */
-.app{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto;padding-inline:16px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;border-bottom:1px solid var(--line)}
+.app{height:100%;display:flex;flex-direction:column;max-width:460px;margin:0 auto;padding-inline:max(clamp(48px,13vw,64px),env(safe-area-inset-left,0px)) max(clamp(48px,13vw,64px),env(safe-area-inset-right,0px))}
+.top{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px;padding-block:8px}
+.top-logo{width:min(34vw,132px)}
+.top .trail{justify-self:end;margin-top:0;width:min(34vw,130px);height:40px}
+.top .trail-path,.top .trail-walker{transition:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.back{flex:none;width:44px;height:44px;margin-left:-14px;background:none;border:0;color:var(--ink);font-size:30px;line-height:1;font-weight:300;display:grid;place-items:center}
+.back:hover{opacity:.6}
+.back-ico{width:14px;height:auto}
+.back:disabled{opacity:.35;cursor:default}
+.top-t{flex:1;min-width:0}
 .top .name{font-weight:700;font-size:15px}
 .top .work{color:var(--muted);font-size:12px;letter-spacing:.06em}
-.steps{display:flex;gap:5px}
+.steps{display:flex;gap:5px;margin-top:6px}
 .steps i{width:16px;height:4px;border-radius:2px;background:var(--line)}
 .steps i.on{background:var(--accent)}
-.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-block:16px;
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-block:16px 28px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 14px,#000 calc(100% - 28px),transparent);
   opacity:calc(1 - var(--fade) * .65);filter:saturate(calc(1 - var(--fade)));transition:opacity 1.2s,filter 1.2s}
 .msg{max-width:82%;padding:8px 13px;border-radius:18px;word-break:break-word;animation:pop .25s ease-out}
 .msg.them{align-self:flex-start;background:var(--them);border-bottom-left-radius:5px}
@@ -65,7 +75,8 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outl
 .typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
 .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
 .sys{align-self:center;font-size:12px;color:var(--muted);text-align:center}
-.stamp{align-self:center;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;padding-top:6px}
+.sys-big{font-size:17px;font-weight:700;color:var(--ink);padding-block:4px}
+.stamp{align-self:center;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;word-spacing:-.15em;padding-top:6px;font-variant-numeric:tabular-nums}
 .narr{margin:4px 0}
 .think{margin:2px 0;font-family:var(--serif);font-size:16px;border-left:2px solid var(--line);padding-left:12px}
 .pick{align-self:flex-end;font-size:12px;color:var(--accent);border:1px dashed var(--accent);border-radius:999px;padding:2px 10px;max-width:90%}
@@ -91,16 +102,35 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outl
 .thread{border-color:var(--accent)}
 .times{display:grid;gap:12px}
 .time{display:grid;gap:4px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
-.time .when{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.time .when{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.care-steps{display:flex;flex-wrap:wrap;align-items:center;gap:4px 3px;margin:4px 0 2px}
+.care-step{display:grid;justify-items:center;gap:1px;min-width:46px}
+.care-step b{font-size:12px;font-weight:700}
+.care-step small{font-size:11px;color:var(--muted)}
+.care-mini{display:block;width:34px;height:31px;background:url(art/care-faces.webp) 0 0/1500% 100% no-repeat;filter:var(--art)}
+.care-change{margin-left:auto;align-self:center;font-size:13px;font-weight:700;padding-bottom:22px}
+.care-arrow{color:var(--muted);font-size:12px;padding-bottom:22px}
 .pin small{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
 .pin p{margin:0;font-family:var(--serif);font-weight:700;font-size:18px}
 .dock{padding-block:10px 16px;min-height:64px;max-height:52vh;overflow-y:auto}
+.dock > *{animation:dockin .5s .7s both}
+@keyframes dockin{from{opacity:0;transform:translateY(10px)}}
 .choices{display:grid;gap:8px}
 .choice{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;line-height:1.5;transition:border-color .15s}
 .choice:hover{border-color:var(--accent)}
 .choice.quiet{border-style:dashed;color:var(--muted)}
 .choice.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent);text-align:center;font-weight:500}
 .q{margin:0 0 8px;font-size:14px}
+.care{display:grid;gap:8px}
+.care-q{margin:0;text-align:center;font-size:16px;font-weight:500}
+.care-face{justify-self:center;width:92px;height:84px;background:url(art/care-faces.webp) 0 0/1500% 100% no-repeat}
+.care-range{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+.care-range::-webkit-slider-runnable-track{height:1.5px;background:var(--ink)}
+.care-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-11.25px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg)}
+.care-range::-moz-range-track{height:1.5px;background:var(--ink)}
+.care-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg)}
+.care .ends{max-width:none;margin:-6px 0 0;padding-inline:0}
+.care-ok{margin-top:6px}
 .dots{display:flex;justify-content:center;gap:10px}
 .ends{max-width:280px;margin-inline:auto}
 .dot{width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;border-radius:50%}
@@ -112,11 +142,11 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outl
 .own button{justify-self:end;background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:6px 16px}
 
 /* Mirror */
-.result .wrap{padding-block:32px 48px;display:grid;gap:24px}
+.result .wrap{padding-block:40px 56px;display:grid;gap:28px}
 .result h1{font-family:var(--serif);font-size:28px;margin:0;line-height:1.35;text-wrap:balance}
 .result p{margin:0}
 .lead{color:var(--muted)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:grid;gap:12px;min-width:0}
 .card-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .card h3{margin:0;font-size:16px}
 .chip{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid var(--accent);color:var(--accent)}
@@ -148,26 +178,55 @@ details ul{margin:10px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size:14p
 /* prologue: the two figures still turning at the edges of the page, the title circled by hand */
 .intro{position:relative;overflow-x:hidden}
 .intro .wrap{position:relative;z-index:1}
-.intro .fig{position:absolute;z-index:0;width:clamp(110px,26vw,240px);opacity:.2}
-@media (max-width:480px){.intro .fig{opacity:.14}.intro .wrap{padding-block:32px}}
-.intro .fig-a{left:max(-16px,calc(50% - 440px));bottom:3%;rotate:-10deg;animation:drift-a 16s ease-in-out infinite alternate}
-.intro .fig-b{right:max(-16px,calc(50% - 440px));top:3%;rotate:12deg;animation:drift-b 18s ease-in-out infinite alternate}
+/* cover: the logo alone with the two figures drifting around it; swipe up for the prologue */
+.intro.screen{overflow:hidden;touch-action:none}
+.page{position:absolute;inset:0;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.cover-page{overflow:hidden}
+.prologue-page{overflow-y:auto;transform:translateY(100%);touch-action:pan-y}
+.intro.p2 .cover-page{transform:translateY(-100%)}
+.intro.p2 .prologue-page{transform:none}
+.cover-in{position:relative;height:100%;min-height:480px;max-width:460px;margin:0 auto;display:grid;place-items:center}
+.cover-in .logotype{position:relative;z-index:1;margin:0;width:min(74%,360px)}
+.intro .fig{position:absolute;z-index:0}
+.intro .fig-b{right:6%;top:7%;width:min(36%,190px);animation:drift-b 18s ease-in-out infinite alternate}
+.intro .fig-a{left:5%;bottom:14%;width:min(34%,180px);animation:drift-a 16s ease-in-out infinite alternate}
+.swipe{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:grid;justify-items:center;gap:6px;background:none;border:0;color:var(--muted);font-size:13px;letter-spacing:.06em;padding:8px 16px;min-height:44px}
+.cue{position:relative;width:1.5px;height:40px;background:var(--line);overflow:hidden;order:2}
+.cue i{position:absolute;left:-2.25px;top:-8px;width:6px;height:6px;border-radius:50%;background:var(--ink);animation:cue 2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes cue{0%{top:-8px;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:40px;opacity:0}}
 @keyframes drift-a{to{rotate:4deg;translate:14px -18px}}
 @keyframes drift-b{to{rotate:-2deg;translate:-14px 18px}}
-.intro:not(.go) .drawn,.intro:not(.go) .fig{animation-play-state:paused}
 /* the hand-lettered title surfaces first; the prologue follows once it has settled */
-.intro .logotype{margin:0 0 24px;width:min(100%,400px)}
+
 .intro .logotype img{width:100%;display:block}
-.intro .wrap > *{animation:rise .9s ease-out both}
-.intro .wrap > .logotype{animation:surface 2.4s ease-out both}
-.intro .wrap > :nth-child(1){animation-delay:2.2s}
-.intro .wrap > :nth-child(3){animation-delay:2.4s}
-.intro .wrap > :nth-child(4){animation-delay:2.8s}
-.intro .wrap > :nth-child(5){animation-delay:3.2s}
-.intro .wrap > :nth-child(6){animation-delay:3.6s}
-.intro:not(.go) .wrap > *{animation-play-state:paused}
+.cover-in .logotype{animation:surface 2.4s ease-out both}
+.swipe{animation:appear 1s 2.6s both}
+@keyframes appear{from{opacity:0}}
+.intro:not(.go) .cover-in *{animation-play-state:paused}
 @keyframes surface{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* prologue: two small voices, then one large bubble that explains the piece */
+.prologue{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:30px;padding-block:56px 64px}
+.mini-logo{align-self:flex-end;width:min(52%,200px);margin-bottom:12px}
+.say{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:12px}
+.say-face{width:54px}
+.bubble{position:relative;margin:0;border:1.5px solid var(--ink);background:var(--bg);border-radius:26px;padding:12px 18px;font-size:14px;line-height:1.7}
+.bubble.big{border-radius:34px;padding:26px 26px;font-size:15px;line-height:1.95}
+.tail{position:absolute;left:14px;bottom:-18px;width:18px;height:18px;overflow:visible}
+.big .tail{left:auto;right:42px;scale:-1 1}
+.tail .tf{fill:var(--bg)}
+.tail .ts{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+.prologue .note{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin-top:8px}
+.prologue .starts{flex-direction:column;align-items:stretch;gap:12px;width:min(100%,320px);align-self:center}
+.prologue .starts button{align-self:stretch;text-align:center}
+.prologue.js > *{opacity:0}
+.prologue.js > .shown{opacity:1;animation:pop .7s ease-out}
+.say.is-typing .bubble:not(.typing-b){display:none}
+.typing-b{display:inline-flex;align-items:center;gap:5px;width:max-content;padding:15px 18px;justify-self:start}
+.typing-b.solo{align-self:flex-end}
+.typing-b span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing-b span:nth-child(2){animation-delay:.15s}.typing-b span:nth-child(3){animation-delay:.3s}
 
 /* illustrations: the artist's drawings sit in the conversation like pages of a sketchbook */
 .chapter .cover{width:min(100%,280px);justify-self:center;margin-bottom:10px;animation:pop .5s ease-out}
@@ -222,21 +281,64 @@ svg.mini-c{width:100%;height:auto;display:block}
 .observes{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}
 .observe{font-family:var(--serif);font-size:16px;line-height:1.7}
 
+/* a pencil line drawn under the last sentence of the prologue, left to right across the wrap */
+:root{--uline:url(art/underline.webp)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--uline:url(art/underline-light.webp)}}
+:root[data-theme="dark"]{--uline:url(art/underline-light.webp)}
+.bubble.big{position:relative}
+.uline{padding-bottom:.34em}
+.useg{position:absolute;height:.6em;pointer-events:none;background:var(--uline) no-repeat;clip-path:inset(0 100% 0 0);transition-property:clip-path;transition-timing-function:linear}
+.useg.on{clip-path:inset(0 0 0 0)}
+
+/* chapter page: slides away as a whole when the player swipes down */
+.chpage{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;touch-action:pan-y;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.chpage.gone{transform:translateY(-100%)}
+.ch-in{max-width:460px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(clamp(48px,13vw,64px),env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(clamp(48px,13vw,64px),env(safe-area-inset-left,0px))}
+.ch-top{align-self:stretch;display:grid;grid-template-columns:auto 1fr;align-items:start;gap:6px}
+.ch-back{margin-top:2px}
+.ch-back:disabled{visibility:hidden}
+.ch-logo{width:min(34vw,132px);margin-top:8px}
+.trail{justify-self:end;position:relative;width:min(34vw,130px);height:46px;margin-top:6px}
+.trail-path{position:absolute;left:0;bottom:0;width:100%;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transition:clip-path 2.6s linear}
+.trail-walker{position:absolute;bottom:calc(var(--y,4px) + 2px);left:var(--p,0%);width:30px;translate:-55% 0;transition:left 2.6s linear,bottom 2.6s linear}
+.ch-head{display:grid;justify-items:center;gap:6px;margin-top:clamp(24px,8vh,72px);text-align:center}
+.ch-month{margin:0;font-size:13px;letter-spacing:.24em;padding-left:.24em;color:var(--muted)}
+.ch-no{margin:0;font-size:15px;font-weight:700;letter-spacing:.2em;padding:0 0 9px .2em;background:var(--uline) left bottom/100% 8px no-repeat}
+.ch-title{margin:14px 0 0;font-family:"HanziPen TC","翩翩體-繁","HanziPen SC","Iansui",var(--serif);font-weight:400;font-size:clamp(28px,8vw,32px);letter-spacing:.14em;padding-left:.14em;line-height:1.4}
+.ch-pic{width:min(100%,320px);margin-top:clamp(16px,5vh,40px)}
+.ch-care{margin:0;font-size:13px;color:var(--muted);text-align:center;line-height:1.7}
+.ch-skip{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 18px;font-size:13px;min-height:40px}
+.ch-go{position:static;translate:none;margin-top:auto}
+.chpage:not(.gone) .ch-head,.chpage:not(.gone) .ch-pic{animation:rise .9s ease-out both}
+.chpage:not(.gone) .ch-pic{animation-delay:.3s}
+
+.end-in{justify-content:center}
+.end-text{margin:auto 0;display:grid;gap:22px;text-align:center;font-family:"HanziPen TC","翩翩體-繁","Iansui",var(--serif);font-size:20px;line-height:1.8;letter-spacing:.08em}
+.end-text p{margin:0}
+.endpage:not(.gone) .end-text p{animation:rise 1s ease-out both}
+.endpage:not(.gone) .end-text p:nth-child(2){animation-delay:.9s}
+.endpage:not(.gone) .end-text p:nth-child(3){animation-delay:1.8s}
+
+/* results: the hand-lettered logo opens the page */
+.res-logo{justify-self:end;width:min(78%,280px);margin-bottom:20px}
+
 /* results: this time's shape */
-.pattern{gap:14px}
-.pat-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:center;gap:12px}
-.pat-left{display:grid;gap:18px;min-width:0}
+.pattern{gap:22px;padding:28px 24px}
+.pat-top{display:grid;gap:22px}
 .pat-title{display:grid;gap:2px;min-width:0}
 .pat-k{font-size:13px;color:var(--muted)}
 .pat-name{font-family:var(--serif);font-size:clamp(24px,7vw,32px);line-height:1.3}
-.pat-face{width:100%;max-height:260px;object-fit:contain}
+.pat-face{justify-self:center;width:min(68%,240px);max-height:240px;object-fit:contain;margin-block:4px 6px}
 .pat-ev{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:14px}
-.pat-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.pat-two > div{background:var(--bg);border-radius:12px;padding:12px;display:grid;gap:4px;min-width:0}
-.pat-two p{margin:0;font-size:14px}
+.pat-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pat-two > div{background:var(--bg);border-radius:12px;padding:16px;display:grid;gap:6px;min-width:0}
+.pat-two p{margin:0;font-size:15px;line-height:1.75}
 .pat-h{font-size:12px;color:var(--muted);letter-spacing:.04em}
-.pat-also{font-size:14px;color:var(--muted)}
-.pat-q{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.pat-also{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.pat-also span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.pat-also p{margin:0;font-size:15px;line-height:1.75}
+.pat-q{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:18px 20px;display:grid;gap:6px}
 .pat-q span{font-size:12px;opacity:.75;letter-spacing:.04em}
 .pat-q p{margin:0;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.5}
 .peers .peers-line{font-family:var(--serif);font-size:16px;line-height:1.7}
@@ -260,6 +362,17 @@ svg.mini-c{width:100%;height:auto;display:block}
 details.each > .cards{margin-top:12px}
 
 @keyframes pop{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
+.banner{position:fixed;z-index:20;top:calc(10px + env(safe-area-inset-top,0px));left:50%;width:min(calc(100% - 24px),400px);
+  translate:-50% calc(-100% - 30px);transition:translate .55s cubic-bezier(.2,.9,.3,1.08);
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px;
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto;column-gap:10px;row-gap:1px;align-items:center;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.4);cursor:pointer}
+.banner.in{translate:-50% 0}
+.banner .ic{grid-row:1/4;align-self:start;width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:13px;font-weight:700}
+.banner .src{font-size:11px;color:var(--muted);letter-spacing:.04em;min-width:0}
+.banner .when{font-size:11px;color:var(--muted)}
+.banner strong,.banner .tx{grid-column:2/4;min-width:0}
+.banner .tx{font-size:14px}
 @keyframes drop{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
 @keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -271,23 +384,30 @@ details.each > .cards{margin-top:12px}
 </div>
 
 <section class="screen intro" id="intro">
-  <img class="art fig fig-a" src="art/figure-a.webp" alt="" aria-hidden="true">
-  <img class="art fig fig-b" src="art/figure-b.webp" alt="" aria-hidden="true">
-  <div class="wrap">
-    <p class="small">一件關於面對問題的互動作品</p>
+  <div class="page cover-page" id="cover">
+   <div class="cover-in">
+    <img class="art fig fig-b" src="art/figure-b.webp" alt="" aria-hidden="true">
     <h1 class="logotype"><img class="art" src="art/logotype.webp" alt="社會情緒訓練 Social and Emotional Training"></h1>
-    <p class="lede">有些問題可以分析、解決，然後就過去了。有些問題沒有答案，我們反覆去想，久了會習慣，可是它一直都在。</p>
-    <p>這是一個大四學生的一個學期，從九月走到隔年二月。有些事處理完就過去了；有一個問題會反覆回來，每次回來，身邊的情況和你考慮的事都不太一樣。你不會事先知道哪些問題有解，只能邊走邊判斷。</p>
-    <p class="small">約 8 分鐘，五章加一段尾聲。故事裡有一條線和家人生病有關，可以從一開始就略過，走到那裡時也可以略過。最後只會呈現你走過的路，不會替你下結論。</p>
-    <div class="starts"><button class="btn" id="startBtn" type="button">下一頁</button><button class="btn-quiet" id="startSkipBtn" type="button">下一頁，略過家人生病的情節</button></div>
+    <img class="art fig fig-a" src="art/figure-a.webp" alt="" aria-hidden="true">
+    <button class="swipe" id="swipeHint" type="button"><span class="cue" aria-hidden="true"><i></i></span>向下滑，繼續</button>
+   </div>
   </div>
+  <div class="page prologue-page" id="prologuePage" aria-hidden="true"><div class="wrap prologue" id="prologue">
+    <img class="art mini-logo" src="art/logotype.webp" alt="" aria-hidden="true">
+    <div class="say"><img class="art say-face" src="art/face-1.webp" alt="" aria-hidden="true"><p class="bubble">有些問題可以分析、解決，然後就過去了。<svg class="tail" viewBox="0 0 18 18" aria-hidden="true"><path class="tf" d="M3 -3H15V0C12 9 6 15 0 18C3 13 4 7 3 0Z"/><path class="ts" d="M3 0C4 7 3 13 0 18C6 15 12 9 15 0"/></svg></p></div>
+    <div class="say"><img class="art say-face" src="art/face-3.webp" alt="" aria-hidden="true"><p class="bubble">有些問題沒有答案，我們反覆去想，久了會習慣，可是它一直都在。<svg class="tail" viewBox="0 0 18 18" aria-hidden="true"><path class="tf" d="M3 -3H15V0C12 9 6 15 0 18C3 13 4 7 3 0Z"/><path class="ts" d="M3 0C4 7 3 13 0 18C6 15 12 9 15 0"/></svg></p></div>
+    <p class="bubble big">這是一個大學生的一個學期，從九月走到隔年二月。途中會碰到課業、人際、親情和生涯的選擇，有些事處理完就過去了；有些問題會反覆回來，每次回來，身邊的情況和你考慮的事都不太一樣。<span class="uline" id="uline">這個互動式體驗沒有標準答案，請依照直覺做選擇。</span><svg class="tail" viewBox="0 0 18 18" aria-hidden="true"><path class="tf" d="M3 -3H15V0C12 9 6 15 0 18C3 13 4 7 3 0Z"/><path class="ts" d="M3 0C4 7 3 13 0 18C6 15 12 9 15 0"/></svg></p>
+    <p class="note">約 8 分鐘，五章加一段尾聲。<br>故事裡有一條線和家人生病有關，可以從一開始就略過，走到那裡時也可以略過。</p>
+    <div class="starts"><button class="btn" id="startBtn" type="button">開始</button><button class="btn-quiet" id="startSkipBtn" type="button">開始，略過家人生病的情節</button></div>
+  </div></div>
 </section>
 
 <section class="screen" id="appScreen" hidden>
   <div class="app">
     <div class="top">
-      <div><div class="work">社會情緒訓練</div><div class="name" id="sceneName"></div></div>
-      <div class="steps" id="steps"></div>
+      <button class="back" id="backBtn" type="button" aria-label="返回上一題"><img class="art back-ico" src="art/back.webp" alt="" aria-hidden="true"></button>
+      <div class="trail top-trail" aria-hidden="true"><img class="art trail-path" src="art/trail.webp" alt=""><img class="art trail-walker" src="art/walker.webp" alt=""></div>
+      <h1 class="sr" id="sceneName"></h1><div class="steps" id="steps" hidden></div>
     </div>
     <div class="log" id="log" aria-live="polite"></div>
     <div class="carry" id="carry" hidden></div>
@@ -295,6 +415,31 @@ details.each > .cards{margin-top:12px}
     <div class="dock" id="dock"></div>
   </div>
 </section>
+
+<div class="chpage" id="chPage" hidden>
+  <div class="ch-in">
+    <div class="ch-top">
+      <button class="back ch-back" id="chBack" type="button" aria-label="回到上一章"><img class="art back-ico" src="art/back.webp" alt="" aria-hidden="true"></button>
+      <div class="trail" aria-hidden="true"><img class="art trail-path" src="art/trail.webp" alt=""><img class="art trail-walker" src="art/walker.webp" alt=""></div>
+    </div>
+    <div class="ch-head"><p class="ch-month" id="chMonth"></p><p class="ch-no" id="chNo"></p><h2 class="ch-title" id="chTitle"></h2></div>
+    <img class="art ch-pic" id="chPic" alt="" aria-hidden="true">
+    <p class="ch-care" id="chCare" hidden></p>
+    <button class="ch-skip" id="chSkip" type="button" hidden>略過這條線</button>
+    <button class="swipe ch-go" id="chGo" type="button"><span class="cue" aria-hidden="true"><i></i></span>向下滑，開始</button>
+  </div>
+</div>
+
+<div class="chpage endpage" id="endPage" hidden>
+  <div class="ch-in end-in">
+    <div class="end-text">
+      <p>這不是心理測驗。</p>
+      <p>接下來的結果，<br>只是你在這些情境裡<br>做的選擇，<br>不代表你是哪一種人。</p>
+      <p>換個心情再走一次，<br>答案可能就不一樣了。</p>
+    </div>
+    <button class="swipe ch-go" id="endGo" type="button"><span class="cue" aria-hidden="true"><i></i></span>向下滑，看看你走過的路</button>
+  </div>
+</div>
 
 <section class="screen result" id="resultScreen" hidden>
   <div class="wrap" id="resultWrap"></div>
@@ -304,23 +449,43 @@ details.each > .cards{margin-top:12px}
 const $ = s => document.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPEED = .75; /* lower = faster */
-const sleep = ms => new Promise(r => setTimeout(r, RM ? 120 : ms*SPEED));
+/* going back: the run is interrupted, the chapter restarts, and every answer before the one
+   being redone is replayed instantly so the player lands right on that question */
+const ABORT = {abort:true};
+let aborting=false, pendingReject=null, replayQ=[], answers=[];
+const replaying = () => replayQ.length>0;
+const sleep = ms => replaying() ? (aborting ? Promise.reject(ABORT) : Promise.resolve())
+  : new Promise(r => setTimeout(r, RM ? 120 : ms*SPEED)).then(()=>{ if(aborting) throw ABORT; });
+/* every answer passes through here, live or replayed */
+function answer(kind, v){
+  answers.push(v);
+  if(kind==='choose'){ cur.path.push(v.t); render({k:'pick', t:v.t}); return v.v; }
+  if(kind==='rate'){ cur.ratings.push(v); render({k:'weight', v}); return v; }
+  if(kind==='cope'){ cur.cope=v; render({k:'pick', t:COPE[v]}); return v; }
+  if(kind==='reason'){ cur.reason=v; render({k:'pick', t:v}); return v; }
+}
+function waitFor(build){
+  return new Promise((res,rej)=>{ pendingReject=rej; build(v=>{ pendingReject=null; dock.replaceChildren(); res(v); }); });
+}
 const log = $('#log'), dock = $('#dock'), pin = $('#pin'), pinText = $('#pinText');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
 let cur = null; const results = [];
+/* when the choices appear, keep the newest message in view above them */
+new MutationObserver(()=>requestAnimationFrame(()=>log.scrollTo({top:log.scrollHeight, behavior: RM ? 'auto' : 'smooth'}))).observe(dock,{childList:true});
 /* decorative crayon drawing from art/ (circle, tangle, figure-a, figure-b) */
 function artImg(name, cls){ const i=el('img','art'+(cls?' '+cls:'')); i.src='art/'+name+'.webp'; i.alt=''; i.setAttribute('aria-hidden','true'); return i; }
 
 /* ---------- rendering ---------- */
 function render(m){
+  if(m.k==='weight') return;
   let e;
   switch(m.k){
     case 'them': e=el('div','msg them'); if(m.who) e.append(el('span','who',esc(m.who))); e.append(el('span','',esc(m.t))); break;
     case 'me': e=el('div','msg me',esc(m.t)); break;
-    case 'sys': e=el('div','sys',esc(m.t)); break;
+    case 'sys': e=el('div','sys'+(m.big?' sys-big':''),esc(m.t)); break;
     case 'stamp': e=el('div','stamp',esc(m.t)); break;
     case 'narr': e=el('p','narr',esc(m.t)); break;
     case 'think': e=el('p','think',esc(m.t)); break;
@@ -332,12 +497,13 @@ function render(m){
       if(m.pic) e.append(artImg(m.pic,'cover'));
       e.append(el('span','n',esc(m.n))); e.append(el('h2','',esc(m.title))); e.append(el('p','',esc(m.t))); if(m.care) e.append(el('p','care',esc(m.care))); break;
     case 'weight': {
-      e=el('div','sys weight'); e.append(el('span','','心裡的重量'));
+      e=el('div','sys weight'); e.append(el('span','','在意的程度'));
       const b=el('b'); for(let i=1;i<=5;i++) b.append(el('i', i<=m.v?'f':'')); e.append(b); break; }
   }
   log.append(e); log.scrollTop = log.scrollHeight;
 }
 async function draft(text){
+  if(replaying()){ render({k:'sys', t:'（你把它刪掉了）'}); return; }
   const d=el('div','msg draft'); log.append(d); log.scrollTop=log.scrollHeight;
   const chars=[...text];
   for(let i=1;i<=chars.length;i++){ d.textContent=chars.slice(0,i).join(''); await sleep(70); }
@@ -351,24 +517,36 @@ async function play(list){
   for(const m of list){
     await sleep(m.d ?? GAP[m.k] ?? 600);
     if(m.k==='draft'){ await draft(m.t); continue; }
-    if(m.k==='them' && !RM){
+    if(m.k==='them' && !RM && !replaying()){
       const t=el('div','typing','<span></span><span></span><span></span>');
       log.append(t); log.scrollTop=log.scrollHeight; await sleep(m.type ?? 800); t.remove();
     }
+    if(m.k==='notice' && !RM && !replaying()) await pushBanner(m);
     render(m);
   }
 }
-function choose(opts){
+/* a notification first slides down from the top of the screen like a real phone banner,
+   then settles into the conversation as a card */
+const banner=el('div','banner'); banner.setAttribute('role','status'); banner.hidden=true; document.body.append(banner);
+function pushBanner(m){
   return new Promise(res=>{
+    banner.replaceChildren(el('span','ic',esc((m.app||'').trim()[0]||'·')), el('span','src',esc(m.app)), el('span','when','現在'), el('strong','',esc(m.title)), el('span','tx',esc(m.t)));
+    banner.hidden=false; void banner.offsetWidth; banner.classList.add('in');
+    let done=false;
+    const out=()=>{ if(done) return; done=true; banner.classList.remove('in'); setTimeout(()=>{ banner.hidden=true; res(); }, 500); };
+    const t=setTimeout(out, 2300);
+    banner.onclick=()=>{ clearTimeout(t); out(); };
+  });
+}
+function choose(opts){
+  const nav = opts.every(o=>o.cls==='go');
+  if(!nav && replaying()){ const v=replayQ.shift(); const o=opts.find(o=>o.t===v.t) || opts[0]; return Promise.resolve(answer('choose',{t:o.t, v:o.v})); }
+  return waitFor(done=>{
     dock.replaceChildren();
     const box=el('div','choices');
     opts.forEach(o=>{
       const b=el('button','choice'+(o.cls?' '+o.cls:''),esc(o.t)); b.type='button';
-      b.onclick=()=>{
-        dock.replaceChildren();
-        if(o.cls!=='go'){ cur.path.push(o.t); render({k:'pick', t:o.t}); }
-        res(o.v);
-      };
+      b.onclick=()=>done(nav ? o.v : answer('choose',{t:o.t, v:o.v}));
       box.append(b);
     });
     dock.append(box);
@@ -381,40 +559,49 @@ async function rate(q){
 }
 /* the second half of the appraisal: can I handle this? asked once per chapter */
 function cope(){
-  return new Promise(res=>{
+  if(replaying()) return Promise.resolve(answer('cope', replayQ.shift()));
+  return waitFor(res0=>{
+    const res=v=>res0(answer('cope', v));
     dock.replaceChildren();
     const w=el('div'); w.append(el('p','q','你覺得這件事，你處理得來嗎？'));
     const box=el('div','choices');
     Object.entries(COPE).forEach(([v,t])=>{
       const b=el('button','choice',esc(t)); b.type='button';
-      b.onclick=()=>{ dock.replaceChildren(); cur.cope=+v; render({k:'pick', t}); res(+v); };
+      b.onclick=()=>res(+v);
       box.append(b);
     });
     w.append(box); dock.append(w);
   });
 }
 const COPE = {1:'處理得來', 2:'有點麻煩，有點壓力', 3:'處理不來'};
+let careSeq=0;
+const CARE_WORDS=['不太在意','有一點在意','還算在意','很在意','非常在意'];
 function rateOnly(q){
-  return new Promise(res=>{
+  if(replaying()) return Promise.resolve(answer('rate', replayQ.shift()));
+  return waitFor(res0=>{
+    const res=v=>res0(answer('rate', v));
     dock.replaceChildren();
-    const w=el('div'); w.append(el('p','q',esc(q || '現在，這件事在你心裡有多重？')));
-    const row=el('div','dots');
-    for(let i=1;i<=5;i++){
-      const b=el('button','dot'); b.type='button'; b.style.setProperty('--s',(10+i*6)+'px');
-      b.setAttribute('aria-label','重量 '+i+'（共 5）');
-      b.onclick=()=>{ cur.ratings.push(i); dock.replaceChildren(); render({k:'weight', v:i}); res(i); };
-      row.append(b);
-    }
-    w.append(row); w.append(el('div','ends','<span>很輕</span><span>很重</span>'));
+    const w=el('div','care');
+    w.append(el('p','q care-q',esc(q || '你有多在意這件事？')));
+    const face=el('div','art care-face'); face.setAttribute('aria-hidden','true');
+    const r=el('input','care-range'); r.type='range'; r.min=0; r.max=14; r.step=1; r.value=7; r.id='care-'+(++careSeq);
+    r.setAttribute('aria-label','你有多在意這件事');
+    const lvl=v=>1+Math.round(v/14*4);
+    const paint=()=>{ const v=+r.value; face.style.backgroundPosition=(v/14*100)+'% 0'; r.setAttribute('aria-valuetext',CARE_WORDS[lvl(v)-1]); };
+    r.addEventListener('input',paint); paint();
+    const ok=el('button','choice go care-ok','就是這樣'); ok.type='button';
+    ok.onclick=()=>res(lvl(+r.value));
+    w.append(face, r, el('div','ends','<span>不太在意</span><span>非常在意</span>'), ok);
     dock.append(w);
   });
 }
 let reasonSeq=0;
 function askReason(q, opts){
-  return new Promise(res=>{
+  if(replaying()) return Promise.resolve(answer('reason', replayQ.shift()));
+  return waitFor(res=>{
     dock.replaceChildren();
     const w=el('div'); w.append(el('p','q',esc(q)));
-    const done = t => { dock.replaceChildren(); cur.reason=t; render({k:'pick', t}); res(t); };
+    const done = t => res(answer('reason', t));
     const box=el('div','choices');
     (opts || ['想累了','再怎麼想也不會有答案','生活還要繼續','其實我還沒停下來']).forEach(t=>{
       const b=el('button','choice',esc(t)); b.type='button'; b.onclick=()=>done(t); box.append(b);
@@ -447,13 +634,13 @@ async function showOthers(list){
 async function endSolved(v){
   cur.ending='B'; setFade(0); clearPin();
   await play([{k:'verdict', t:v || '這個問題，過去了。', mark:'circle'}]);
-  await rate('問題結束了。現在它在你心裡有多重？');
+  await rate('問題結束了。你現在還有多在意它？');
 }
 async function endTime(reasonQ, opts, ending, verdict){
   cur.ending=ending || 'T';
   await askReason(reasonQ, opts);
   await play([{k:'verdict', t:verdict || '問題沒有消失，生活也照樣往前。', mark: cur.ending==='M' ? 'mixed' : 'tangle'}]);
-  await rate('現在，這件事在你心裡有多重？');
+  await rate('你有多在意這件事？');
 }
 /* rounds of looping; time keeps moving. returns 'resolved' or 'time' */
 async function loop(c){
@@ -486,7 +673,7 @@ function drop(t){ const i=carried.indexOf(t); if(i>=0) carried.splice(i,1); rend
 /* ---------- 1. 九月：the full course (looks hopeless, is solvable) ---------- */
 async function sCourse(){
   await play([
-    {k:'stamp', t:'加退選第一天 早上 9:00'},
+    {k:'stamp', t:'加退選第一天 09:00'},
     {k:'narr', t:'大四上學期。有一門大四才開的必修，這學期不修，就得延畢。你打開選課系統：'},
     {k:'sys', t:'必修　額滿　60／60'},
     {k:'think', t:'這下完了。'}
@@ -541,13 +728,13 @@ async function momTeaser(){
 
 /* ---------- 3. 十月：the read apology (hidden: reply or not) ---------- */
 async function sRead(){
-  const willReply = Math.random() < .5;
+  const willReply = (chapterDice.read ??= Math.random() < .5);
   cur.hidden = willReply;
   await play([
-    {k:'stamp', t:'前天 晚上 11:52'},
+    {k:'stamp', t:'前天 23:52'},
     {k:'me', t:'對不起，那天我不該那樣說。訂位的事是我忘了，還怪你沒提醒我，真的很幼稚。我很在乎你這個朋友，希望你不要生我的氣。', d:300},
     {k:'sys', t:'已讀'},
-    {k:'stamp', t:'十月 週五 晚上 10:00', d:1200},
+    {k:'stamp', t:'十月 週五 22:00', d:1200},
     {k:'narr', t: story.skipMom
       ? '那陣子你忙得團團轉，把小安生日聚餐的訂位忘得一乾二淨。他問起時，你反而怪他沒提醒你。道歉傳出去之後，到現在都沒有回。'
       : '那週你陪媽媽跑了三趟醫院，把小安生日聚餐的訂位忘得一乾二淨。他問起時，你反而怪他沒提醒你。道歉傳出去之後，到現在都沒有回。'},
@@ -570,7 +757,7 @@ async function sRead(){
     if(solved){ await endSolved(); return; }
     clearPin(); carry(PIN_AN);
     await play([
-      {k:'stamp', t:'早上 7:30'},
+      {k:'stamp', t:'07:30'},
       {k:'narr', t:'鬧鐘響了。你要出門上課。'},
       {k:'sys', t:'你的訊息：已讀'},
       {k:'narr', t:'你把手機放進口袋，出門。'}
@@ -591,12 +778,12 @@ async function sRead(){
   } else if(first==='reread'){
     await play([{k:'narr', t:'你又讀了一遍。是不是寫得太長了？是不是哪一句寫錯了？'}]);
   } else {
-    if(willReply){ await play([{k:'stamp', t:'早上 7:30'},{k:'narr', t:'鬧鐘響了。你拿起手機。'}]); await reply(); return finish(true); }
+    if(willReply){ await play([{k:'stamp', t:'07:30'},{k:'narr', t:'鬧鐘響了。你拿起手機。'}]); await reply(); return finish(true); }
     await play([{k:'narr', t:'你關了燈，躺了一個小時，又把手機拿起來。'}]);
   }
   const out = await loop({
     pin:PIN_AN, rounds:2,
-    stamp:['晚上 11:58','凌晨 0:47','凌晨 2:13'],
+    stamp:['23:58','00:47','02:13'],
     trig:r=>[
       [{k:'notice', app:'Instagram', title:'小安', t:'又新增了一則限時動態'}],
       [{k:'sys', t:'小安 上線中'}],
@@ -640,7 +827,7 @@ async function sMom2(){
   ];
   await loop({
     pin:PIN_MOM, rounds:1,
-    stamp:['週日 晚上 11:00'],
+    stamp:['週日 23:00'],
     trig:()=>[{k:'narr', t:'「沒空也沒關係」。她每次都這樣說。'}],
     thought:['兩邊都不能不去。'],
     opts:()=>opts,
@@ -664,7 +851,7 @@ async function sMom2(){
   await play([
     {k:'stamp', t:'11/20 晚上'},
     {k:'narr', t:'面試結束了。回程的高鐵上，阿姨傳來一張照片：媽媽坐在診間外面，對著鏡頭比了一個讚。'},
-    {k:'stamp', t:'晚上 9:30'},
+    {k:'stamp', t:'21:30'},
     {k:'narr', t:'你一進門，媽媽就問面試怎麼樣。你說還不錯，然後問她：如果我真的去台北，你會怎麼樣？'},
     {k:'them', who:'媽媽', t:'會想你啊。可是想你，跟要你回來，是兩件事。', type:1600},
     {k:'think', t:'那我呢？我想要的是哪一件？'}
@@ -677,10 +864,10 @@ async function sMom2(){
 /* ---------- 6. 十二月：the corrupted file → peer review (mixed) ---------- */
 async function sFile(){
   await play([
-    {k:'stamp', t:'十二月 週五 上午 10:05'},
+    {k:'stamp', t:'十二月 週五 10:05'},
     {k:'narr', t:'必修的期末報告。阿哲和家豪一直沒交進度，昨晚你把他們的部分也補完，凌晨兩點才存檔。'},
     {k:'narr', t:'11 點要上台。你把隨身碟插上教室電腦，簡報檔跳出一行字：'},
-    {k:'sys', t:'「檔案已損毀，無法開啟」'},
+    {k:'sys', t:'「檔案已損毀，無法開啟」', big:true},
     {k:'think', t:'完了。'}
   ]);
   await rate();
@@ -701,27 +888,33 @@ async function sFile(){
       await play([{k:'me', t:'簡報檔壞了，有人有副本嗎？'},{k:'them', who:'小芸', t:'我有！你凌晨傳到群組的那版'},{k:'notice', app:'LINE', title:'小芸', t:'傳送了檔案：期末簡報_final.pptx'}]);
       break;
     }
-    if(v==='again') await play([{k:'sys', t:'「檔案已損毀，無法開啟」'},{k:'think', t:'還是一樣。'}]);
+    if(v==='again') await play([{k:'sys', t:'「檔案已損毀，無法開啟」', big:true},{k:'think', t:'還是一樣。'}]);
     if(v==='rum') await play([{k:'think', t:'全班看著我站在台上，什麼都講不出來……'},{k:'narr', t:'時間過了五分鐘。檔案還是打不開，不過你還有別的路可以試。'}]);
     opts=opts.filter(o=>o.v!==v);
   }
-  await play([{k:'stamp', t:'上午 11:00'},{k:'narr', t:'你上台，報告很順利。'},{k:'narr', t:'下課前，老師發下組員互評表。'}]);
+  await play([{k:'stamp', t:'11:00'},{k:'narr', t:'你上台，報告很順利。'},{k:'narr', t:'下課前，老師發下組員互評表。'}]);
   await rate();
-  await choose([
+  const peer = await choose([
     {t:'照實際情況填寫', v:1},
     {t:'給大家一樣的分數', v:2},
     {t:'先空著，回家再想', v:3}
   ]);
-  setFade(.6); setPin('他們會不會知道是我？');
+  const after = {
+    1:{narr:'你照實填了。阿哲和家豪那兩格，分數給得比較低。成績兩週後才會公布。群組從那天之後，就沒有人再說話了。', q:'他們會不會知道是我？'},
+    2:{narr:'你給了每個人一樣的分數，包括一直沒交進度的阿哲和家豪。成績兩週後才會公布。群組從那天之後，就沒有人再說話了。', q:'這樣，對熬夜補完的自己公平嗎？'},
+    3:{narr:'互評表在書包裡放了三天。截止前一晚，你匆匆填完交了出去。群組從那天之後，就沒有人再說話了。', q:'我那樣填，到底對不對？'}
+  }[peer];
+  story.groupQ = after.q;
+  setFade(.6); setPin(after.q);
   await play([
-    {k:'narr', t:'成績兩週後才會公布。群組從那天之後，就沒有人再說話了。'},
-    {k:'think', t:'他們會不會知道是我？'}
+    {k:'narr', t:after.narr},
+    {k:'think', t:after.q}
   ]);
   cur.ending='M';
   await askReason('報告的事結束了，可是群組裡的那件事還在。你不再去想它，是因為……');
-  clearPin(); setFade(0); carry('他們會不會知道是我？');
+  clearPin(); setFade(0); carry(after.q);
   await play([{k:'verdict', t:'有一部分過去了，有一部分還留著。', mark:'mixed'}]);
-  await rate('現在，這件事在你心裡有多重？');
+  await rate('你有多在意這件事？');
 }
 
 /* ---------- 7. 一月：去，還是留下？（第 3 次） ---------- */
@@ -755,13 +948,13 @@ async function sMom3(){
         {k:'them', who:'媽媽', t:['去啦，媽可以的。','去啊……台北機會比較多嘛。','沒關係啦，我一個人也習慣了。'][r-1], type:1500},
         {k:'narr', t:['她說得很堅定，然後轉身去收衣服。','她停了一下才回答。','她笑了笑，沒有看你。'][r-1]}
       ]);
-      if(v==='count') await play([{k:'narr', t:'留下來：放棄這份工作，也許再也等不到一樣的機會。離開：每週末回家，平日誰陪她回診？阿姨可以一次，可以每一次嗎？'},{k:'think', t:'兩邊加起來，好像都一樣重。'}]);
+      if(v==='count') await play([{k:'narr', t:'留下來：放棄這份工作，也許再也等不到一樣的機會。離開：每週末回家，平日誰陪她回診？阿姨可以一次，可以每一次嗎？'},{k:'think', t:'兩邊，我好像都一樣在意。'}]);
       if(v==='worst') await play([{k:'think', t:'如果我在台北上班的時候，她在家裡跌倒了呢？'},{k:'think', t:'如果我留下來，十年後才後悔呢？'}]);
       if(v==='blame') await play([{k:'think', t:'為什麼不是早一年，或晚一年？'},{k:'think', t:'我怎麼會在這種時候，還想著自己的工作？'}]);
     }
   });
   clearPin();
-  await play([{k:'stamp', t:'週五 下午 4:40'},{k:'narr', t:'期限到了。你必須回覆。'}]);
+  await play([{k:'stamp', t:'週五 16:40'},{k:'narr', t:'期限到了。你必須回覆。'}]);
   const d = await choose([
     {t:'接受錄取', v:'go'},
     {t:'婉拒，留在家裡', v:'stay'},
@@ -790,7 +983,7 @@ async function sEnd(){
   await play([
     {k:'notice', app:'LINE・期末報告第三組', title:'阿哲', t:'成績出來了。這學期抱歉，拖累大家了'},
     {k:'think', t:'原來他也一直記得。'}]);
-  drop('他們會不會知道是我？');
+  drop(story.groupQ);
   if(!story.skipMom && story.decision){
     await play([
       {k:'stamp', t:'週五 晚上'},
@@ -805,19 +998,19 @@ async function sEnd(){
   }
   cur.ending='E';
   await play([{k:'verdict', t:'日子還在往前。'}]);
-  await rate('最後，這一學期的事，現在在你心裡有多重？');
+  await rate('最後，你還有多在意這一學期的事？');
 }
 
 /* ---------- flow ---------- */
 const CHAPTERS = [
-  {month:'九月',  title:'額滿的必修', pic:'course',   sub:'大四上學期的第一天。不修就要延畢的課，已經額滿了。', fn:sCourse, coda:momTeaser,
+  {month:'九月',  title:'滿額的必修', pic:'course',   sub:'大四上學期的第一天。不修就要延畢的課，已經額滿了。', fn:sCourse, coda:momTeaser,
     others:['到第一堂課現場，下課直接找老師','問學長姐，這門課通常怎麼加簽','查查看別班或進修部有沒有開同一門課']},
   {month:'十月',  title:'已讀的道歉', pic:'phone',   sub:'你忘了小安生日聚餐的訂位，還怪到他頭上。', fn:sRead,
     others:['約他當面聊，不只靠訊息','傳一個他會喜歡的東西，先不提吵架的事','決定給他幾天，先把注意力放回自己的生活']},
-  {month:'十一月',title:'同一天', pic:'calendar',       sub:'最終面試在台北，和媽媽回診排在同一天。', fn:sMom2, mom:2,
+  {month:'十一月',title:'撞期', pic:'calendar',       sub:'最終面試在台北，和媽媽回診排在同一天。', fn:sMom2, mom:2,
     care:'這一章和下一次「去，還是留下？」都和家人生病有關。如果現在不適合，可以略過這條線。',
     others:['請姊姊那天請假回來陪媽媽','先問醫院，回診能不能改到別天','把兩件事都告訴媽媽，請她一起想辦法']},
-  {month:'十二月',title:'打不開的檔案', sub:'上台前一小時，簡報檔壞了。', fn:sFile,
+  {month:'十二月',title:'打不開的檔案', pic:'file-error', sub:'上台前一小時，簡報檔壞了。', fn:sFile,
     others:['平常就把檔案存在兩個地方','互評前，先私下問阿哲和家豪發生了什麼事','把想說的話寫在互評的文字欄，不只給分數']},
   {month:'一月',  title:'週五五點前', pic:'kitchen',   sub:'錄取通知來了，要在週五下午五點前回覆。', fn:sMom3, mom:3,
     others:['跟公司討論能不能遠端或彈性上班','找兄弟姊妹一起分擔照顧','先問醫生，需要照顧到什麼程度']},
@@ -825,33 +1018,114 @@ const CHAPTERS = [
 ];
 
 function show(id){ ['intro','appScreen','resultScreen'].forEach(s=>$('#'+s).hidden = s!==id); }
+let running=false, chapterDice={};
+const NUMS=['一','二','三','四','五','六','七','八'];
+/* the walker's stops along the solid part of the trail (the dashes beyond are the road not yet walked) */
+const TRAIL_END=81.6, trailAt=(i,N)=>TRAIL_END*(i+1)/N, trailY=p=>9.6*(0.45+0.5*p/100);
+let lastTrail=0, chDone=null;
+function chapterPage(sc, i, N, canBack){
+  return new Promise((res,rej)=>{
+    const pg=$('#chPage');
+    $('#chMonth').textContent=sc.month;
+    $('#chNo').textContent = `第${NUMS[i]}章`; $('#chNo').hidden = sc.fn===sEnd;
+    $('#chTitle').textContent = sc.title;
+    const pic=$('#chPic'); if(sc.pic){ pic.src='art/'+sc.pic+'.webp'; pic.hidden=false; } else pic.hidden=true;
+    $('#chCare').hidden=!sc.care; $('#chCare').textContent=sc.care||''; $('#chSkip').hidden=!sc.care;
+    $('#chBack').disabled=!canBack;
+    const tr=$('#chPage .trail'), to=trailAt(i,N);
+    const tt=$('.top-trail'); tt.style.setProperty('--p', to+'%'); tt.style.setProperty('--y', trailY(to)+'px');
+    tr.style.transition='none'; [...tr.children].forEach(c=>c.style.transition='none');
+    tr.style.setProperty('--p', lastTrail+'%'); tr.style.setProperty('--y', trailY(lastTrail)+'px');
+    pg.hidden=false; pg.classList.remove('gone'); pg.scrollTop=0;
+    void pg.offsetWidth; [...tr.children].forEach(c=>c.style.transition='');
+    setTimeout(()=>{ tr.style.setProperty('--p', to+'%'); tr.style.setProperty('--y', trailY(to)+'px'); }, RM ? 0 : 500);
+    lastTrail=to;
+    let done=false;
+    const close=()=>{ pg.classList.add('gone'); setTimeout(()=>{ if(pg.classList.contains('gone')) pg.hidden=true; }, RM ? 0 : 900); };
+    chDone=v=>{ if(done) return; done=true; chDone=null; pendingReject=null; close(); res(v); };
+    pendingReject=e=>{ done=true; chDone=null; close(); rej(e); };
+  });
+}
+{
+  const pg=$('#chPage');
+  $('#chGo').onclick=()=>chDone&&chDone(1);
+  $('#chSkip').onclick=()=>chDone&&chDone(0);
+  $('#chBack').onclick=()=>$('#backBtn').click();
+  let y0=null;
+  pg.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; },{passive:true});
+  pg.addEventListener('touchend',e=>{ if(y0==null) return; const dy=e.changedTouches[0].clientY-y0; y0=null;
+    if(dy<-40 && pg.scrollTop+pg.clientHeight>=pg.scrollHeight-4) chDone&&chDone(1); },{passive:true});
+  pg.addEventListener('wheel',e=>{ if(e.deltaY>15 && pg.scrollTop+pg.clientHeight>=pg.scrollHeight-4) chDone&&chDone(1); },{passive:true});
+  addEventListener('keydown',e=>{ if(chDone && !pg.hidden && ['ArrowDown','PageDown',' ','Enter'].includes(e.key) && e.target.tagName!=='BUTTON'){ e.preventDefault(); chDone(1); } });
+}
 async function runAll(skipMom){
-  results.length=0; carried.length=0; renderCarry(); story.skipMom=!!skipMom; delete story.anReplied; delete story.decision;
+  results.length=0; carried.length=0; renderCarry();
+  for(const k of Object.keys(story)) delete story[k]; story.skipMom=!!skipMom;
+  chapterDice={}; replayQ=[]; aborting=false; running=true; lastTrail=0;
   show('appScreen');
   const N=CHAPTERS.length;
   const steps=$('#steps'); steps.replaceChildren(); for(let i=0;i<N;i++) steps.append(el('i'));
-  let skipNoted=false;
-  for(let i=0;i<N;i++){
+  const snaps=[], chAns=[];
+  let skipNoted=false, i=0, restart=false;
+  while(i<N){
     const sc=CHAPTERS[i];
+    if(restart){ const s=snaps[i]; results.length=s.len; carried.splice(0,carried.length,...s.carried); for(const k of Object.keys(story)) delete story[k]; Object.assign(story, JSON.parse(s.story)); skipNoted=s.skipNoted; banner.classList.remove('in'); banner.hidden=true; renderCarry(); }
+    else snaps[i]={len:results.length, carried:[...carried], story:JSON.stringify(story), skipNoted};
+    const auto=restart; restart=false;
+    answers=[]; chAns[i]=answers;
     cur={title:sc.title, month:sc.month, mom:sc.mom, ratings:[], path:[], loops:0, ending:null, reason:null, reveal:null, cope:null, noCope: sc.fn===sEnd};
     steps.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on', j<=i));
-    if(sc.mom && story.skipMom){ if(!skipNoted){ cur.ending='S'; results.push(cur); skipNoted=true; } continue; }
-    log.replaceChildren(); setFade(0); clearPin();
-    $('#sceneName').textContent=`${sc.month}・${sc.title}`;
-    render({k:'chapter', pic:sc.pic, n: sc.fn===sEnd ? '尾聲' : `${sc.month}・第 ${i+1} 章`, title:sc.title, t:sc.sub, care:sc.care});
-    if(sc.mom) render({k:'sys', t:`「${PIN_MOM}」第 ${sc.mom} 次出現`});
-    const go = await choose(sc.care ? [{t:'開始', v:1, cls:'go'},{t:'略過這條線', v:0, cls:'go'}] : [{t:'開始', v:1, cls:'go'}]);
-    if(go){ await sc.fn(); if(sc.others) await showOthers(sc.others); if(sc.coda && !story.skipMom) await sc.coda(); } else { cur.ending='S'; story.skipMom=true; skipNoted=true; drop(PIN_MOM); }
-    results.push(cur);
-    if(go) await choose([{t: i<N-1 ? '下一章' : '看看你走過的路', v:1, cls:'go'}]);
+    { const tt=$('.top-trail'), p=trailAt(i,N); tt.style.setProperty('--p', p+'%'); tt.style.setProperty('--y', trailY(p)+'px'); }
+    if(sc.mom && story.skipMom){ if(!skipNoted){ cur.ending='S'; results.push(cur); skipNoted=true; } i++; continue; }
+    try{
+      log.replaceChildren(); setFade(0); clearPin(); dock.replaceChildren();
+      $('#sceneName').textContent=`${sc.month}・${sc.title}`;
+      $('#backBtn').disabled=false;
+      const canBack = chAns.slice(0,i).some(a=>a&&a.length);
+      const go = auto ? 1 : await chapterPage(sc, i, N, canBack);
+      if(go){ await sc.fn(); if(sc.others) await showOthers(sc.others); if(sc.coda && !story.skipMom) await sc.coda(); } else { cur.ending='S'; story.skipMom=true; skipNoted=true; drop(PIN_MOM); }
+      results.push(cur);
+      replayQ=[];
+      if(go) await choose([{t: i<N-1 ? '下一章' : '看看你走過的路', v:1, cls:'go'}]);
+      i++;
+    }catch(e){
+      if(e!==ABORT) throw e;
+      aborting=false; pendingReject=null; dock.replaceChildren();
+      if(answers.length){ replayQ=answers.slice(0,-1); restart=true; }
+      else {
+        let j=i-1; while(j>=0 && !(chAns[j] && chAns[j].length)) j--;
+        if(j<0){ running=false; $('#chPage').hidden=true; show('intro'); window.introGo && window.introGo(2); return; }
+        replayQ=chAns[j].slice(0,-1); i=j; restart=true;
+      }
+    }
   }
+  running=false;
+  await endPage();
   showResults();
 }
+function endPage(){
+  return new Promise(res=>{
+    const pg=$('#endPage'); let done=false, y0=null;
+    const go=()=>{ if(done) return; done=true; removeEventListener('keydown',key); pg.classList.add('gone'); setTimeout(()=>{ pg.hidden=true; }, RM ? 0 : 900); res(); };
+    const key=e=>{ if(['ArrowDown','PageDown',' ','Enter'].includes(e.key) && e.target.tagName!=='BUTTON'){ e.preventDefault(); go(); } };
+    pg.hidden=false; pg.classList.remove('gone'); pg.scrollTop=0;
+    $('#endGo').onclick=go;
+    pg.ontouchstart=e=>{ y0=e.touches[0].clientY; };
+    pg.ontouchend=e=>{ if(y0!=null && e.changedTouches[0].clientY-y0<-40) go(); y0=null; };
+    pg.onwheel=e=>{ if(e.deltaY>15) go(); };
+    setTimeout(()=>addEventListener('keydown',key), 1200);
+  });
+}
+$('#backBtn').onclick=()=>{
+  if(!running || aborting) return;
+  aborting=true;
+  if(pendingReject){ const r=pendingReject; pendingReject=null; r(ABORT); }
+};
 
 function curve(r, breaks){
   const W=300,H=96,pl=30,pr=12,pt=10,pb=14;
   const n=r.length, x=i=> n<2 ? pl+(W-pl-pr)/2 : pl+i*(W-pl-pr)/(n-1), y=v=> pt+(5-v)*(H-pt-pb)/4;
-  let s=`<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="心裡的重量變化：${r.join('、')}">`;
+  let s=`<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="在意程度的變化：${r.join('、')}">`;
   [1,3,5].forEach(v=>{ s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`; });
   (breaks||[]).forEach(b=>{ const bx=(x(b-1)+x(b))/2; s+=`<line x1="${bx}" x2="${bx}" y1="${pt-4}" y2="${H-pb+4}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>`; });
   s+=`<text x="0" y="${y(5)+4}" font-size="11" fill="var(--muted)">很重</text><text x="0" y="${y(1)+4}" font-size="11" fill="var(--muted)">很輕</text>`;
@@ -890,7 +1164,7 @@ function zoneOf(r){
 function zoneCard(list){
   const c=el('div','card zones');
   c.append(el('h3','','這些問題，落在你心裡的哪裡'));
-  c.append(el('p','meta','依照你給的重量，和你覺得處理不處理得來。'));
+  c.append(el('p','meta','依照你有多在意，和你覺得處理不處理得來。'));
   ZONES.forEach(z=>{
     const items=list.filter(r=>zoneOf(r)===z.n);
     const row=el('div','zone'+(items.length?'':' empty'));
@@ -920,22 +1194,28 @@ function describe(list){
   const out=[];
   const solved=list.filter(r=>r.ending==='B'), open=list.filter(r=>r.ending!=='B');
   const fell = solved.every(r=>lastW(r)<peak(r)) ? '降到了' : '停在';
-  if(solved.length) out.push(`有解的問題，你的重量最後${fell} ${span(solved.map(lastW))}。`);
-  if(open.length) out.push(`還沒有答案的問題，它最後停在 ${span(open.map(lastW))}。`);
+  const avgWord = rs => CARE_WORD[Math.round(rs.reduce((s,r)=>s+lastW(r),0)/rs.length)];
+  if(solved.length) out.push(fell==='降到了' ? `有辦法解決的事，處理完之後你就放下了不少，最後大多落在「${avgWord(solved)}」。` : `有辦法解決的事，處理完之後你還是放在心上，最後大多落在「${avgWord(solved)}」。`);
+  if(open.length) out.push(`沒有答案的事，到最後大多落在「${avgWord(open)}」。`);
   return out;
 }
 function weightCard(list){
   const c=el('div','card');
-  c.append(el('h3','','每一章的重量'));
-  const grid=el('div','minis');
+  c.append(el('h3','','每一章，你有多在意'));
+  c.append(el('p','meta','左邊是剛遇到時，右邊是這一章結束時。'));
+  const rows=el('div','times');
+  const face=(v,when)=>{ const s=el('div','care-step'); const f=el('i','care-mini'); f.style.backgroundPosition=`${Math.round((v-1)*14/4)/14*100}% 0`; f.setAttribute('aria-hidden','true'); s.append(f, el('b','',CARE_WORD[v]), el('small','',when)); return s; };
   list.forEach(r=>{
-    const m=el('div','mini');
-    m.append(el('span','mini-t',esc(label(r))));
-    m.insertAdjacentHTML('beforeend', miniCurve(r.ratings));
-    grid.append(m);
+    const t=el('div','time');
+    t.append(el('span','when',esc(label(r))));
+    const a=r.ratings[0], z=lastW(r);
+    const row=el('div','care-steps');
+    row.append(face(a,'剛遇到'));
+    if(r.ratings.length>1){ row.append(el('span','care-arrow','→'), face(z,'結束時')); }
+    row.append(el('span','care-change', z<a ? '放下了一些' : z>a ? '更在意了' : '沒有變'));
+    t.append(row); rows.append(t);
   });
-  c.append(grid);
-  c.append(el('div','mini-scale','<span>線越高，心裡越重</span>'));
+  c.append(rows);
   const obs=el('div','observes'); describe(list).forEach(t=>obs.append(el('p','observe',esc(t)))); c.append(obs);
   return c;
 }
@@ -943,22 +1223,27 @@ function weightCard(list){
 /* ---------- 這一次的樣子：five ways a run can look, read from the player's own choices ---------- */
 const PATTERNS = {
   light: {name:'輕輕放過', face:1,
-    good:'很多人在這些情境裡會繞好幾圈、睡不著，你給的重量大多很輕。這不代表你不在乎，也許你只是比較快放下。日本作家渡邊淳一把這種特質叫做「鈍感力」。帶著這樣的自己，生活可以輕鬆很多。',
+    trait:'不被每件小事拉住，比較快就能放下，給自己留下多一點空間。',
+    good:'很多人在這些情境裡會繞好幾圈、睡不著，你的在意程度大多很低。這不代表你不在乎，也許你只是比較快放下。日本作家渡邊淳一把這種特質叫做「鈍感力」。帶著這樣的自己，生活可以輕鬆很多。',
     watch:'偶爾，身邊的人很在意的事，你可能會比較晚才發現。',
     q:'有沒有哪件事，其實值得你多停一下？'},
-  act: {name:'先找路', face:2,
+  act: {name:'邊走邊想', face:2,
+    trait:'問題一來，你會先找能做的事：去問、去寫、去試，不太讓事情拖著。',
     good:'問題一來，你會先找能做的事：寫信、去問、去試。有解的問題，在你手上通常不會拖太久。',
     watch:'遇到怎麼做都沒有路的問題，可能會特別難受，因為「做點什麼」這一招不管用了。',
     q:'如果這件事沒有辦法解決，你可以怎麼跟它相處？'},
   heart: {name:'放在心上', face:3,
+    trait:'你把身邊的人和事看得很重，願意為它們花心思。',
     good:'這些事在你心裡都不輕。這通常代表你把身邊的人和事看得很重，也願意為它們費心。',
     watch:'重量太多的時候，會分不清哪些是你該扛的，哪些其實不是。',
     q:'這份重量裡，哪一部分是你的，哪一部分其實不是？'},
   loop: {name:'在心裡繞圈', face:4,
+    trait:'遇到不確定的事，你會一遍一遍地想，想把它弄清楚。',
     good:'你會一遍一遍地想，想把事情弄清楚。這很常見，代表你很想要一個答案。',
     watch:'有些問題越想越重。研究發現，把「為什麼會這樣」換成「下一步具體做什麼」，比較容易停下來。',
     q:'如果現在只能做一件很小的事，會是什麼？'},
-  carry: {name:'有解的放下，沒解的帶著', face:3,
+  carry: {name:'有解的放下，無解的帶著', face:3,
+    trait:'有答案的處理完就放下；沒有答案的，你先帶著，繼續往前走。',
     good:'有答案的問題，你處理完就放下了；沒有答案的，你沒有硬要解決它，而是先帶著繼續生活。',
     watch:'帶著的東西不會自己消失，偶爾需要停下來看看它。',
     q:'那個還沒有答案的問題，你想用什麼方式帶著它？'}
@@ -1022,19 +1307,19 @@ function patternCard(p){
   const P=PATTERNS[p.main];
   const c=el('div','card pattern');
   /* name and evidence on the left, the figure standing beside them */
-  const top=el('div','pat-top'), left=el('div','pat-left');
+  const top=el('div','pat-top');
   const t=el('div','pat-title'); t.append(el('span','pat-k','這一次，你比較像'), el('strong','pat-name',esc(P.name).replace('，','，<br>')));
-  left.append(t);
-  const ev=evidence(p.main,p.s);
-  if(ev.length){ const ul=el('ul','pat-ev'); ev.forEach(x=>ul.append(el('li','',esc(x)))); left.append(ul); }
-  top.append(left, artImg('pat-'+p.main,'pat-face')); c.append(top);
+  top.append(t, artImg('pat-'+p.main,'pat-face')); c.append(top);
   const g=el('div','pat-two');
   const a=el('div',''); a.append(el('span','pat-h','這樣的你'), el('p','',esc(P.good)));
   const b=el('div',''); b.append(el('span','pat-h','可以留意的'), el('p','',esc(P.watch)));
   g.append(a,b); c.append(g);
-  if(p.also) c.append(el('p','pat-also',`同時，你也有一點「${esc(PATTERNS[p.also].name)}」。`));
+  if(p.also){
+    const a=el('div','pat-also');
+    a.append(el('span','',`你身上也有一點「${esc(PATTERNS[p.also].name)}」`), el('p','',esc(PATTERNS[p.also].trait)));
+    c.append(a);
+  }
   const q=el('div','pat-q'); q.append(el('span','',`留給自己的問題`), el('p','',esc(P.q))); c.append(q);
-  c.append(el('p','fine','這是你這一次走過的樣子，不是你是哪一種人。換個心情再走一次，可能會不一樣。'));
   return c;
 }
 
@@ -1062,6 +1347,7 @@ function peersCard(p){
   return c;
 }
 
+const CARE_WORD=['','不太在意','有點在意','在意','很在意','非常在意'];
 function momCard(){
   const ms=results.filter(r=>r.mom && r.ending!=='S');
   if(!ms.length) return null;
@@ -1071,7 +1357,16 @@ function momCard(){
   const list=el('div','times');
   ms.forEach(m=>{
     const t=el('div','time');
-    t.append(el('span','when',`${m.month}・重量 ${m.ratings.join(' → ')}`));
+    t.append(el('span','when',`${m.month}・${m.title}`));
+    const row=el('div','care-steps');
+    m.ratings.forEach((v,k)=>{
+      if(k) row.append(el('span','care-arrow','→'));
+      const s=el('div','care-step');
+      const f=el('i','care-mini'); f.style.backgroundPosition=`${Math.round((v-1)*14/4)/14*100}% 0`; f.setAttribute('aria-hidden','true');
+      s.append(f, el('b','',CARE_WORD[v]), el('small','', k===0 ? '一開始' : k===m.ratings.length-1 ? '最後' : '途中'));
+      row.append(s);
+    });
+    t.append(row);
     if(m.reason) t.append(el('p','quote','「'+esc(m.reason)+'」'));
     list.append(t);
   });
@@ -1096,7 +1391,7 @@ function summaryText(){
   const pl=played(); if(pl.length) lines.push('這一次的樣子：'+PATTERNS[patternsOf(pl).main].name);
   results.forEach(r=>{
     if(r.ending==='S'){ lines.push(`${label(r)}：略過`); return; }
-    const bits=[`重量 ${r.ratings.join('→')}`];
+    const bits=[`在意程度 ${r.ratings.join('→')}`];
     if(r.cope) bits.push(COPE[r.cope]);
     if(r.path.length) bits.push('選了：'+r.path.join('、'));
     if(r.reason) bits.push('停下來的理由：「'+r.reason+'」');
@@ -1127,9 +1422,9 @@ function detailCards(){
     const c=el('div','card');
     const h=el('div','card-head'); h.append(el('h3','',esc(label(r))));
     const [lb, cls] = ENDING[r.ending]; h.append(el('span','chip'+(cls?' '+cls:''),lb)); c.append(h);
-    if(r.ending==='E'){ c.append(el('p','meta',`最後的重量：${r.ratings.join(' → ')}`)); cards.append(c); return; }
+    if(r.ending==='E'){ c.append(el('p','meta',`最後的在意程度：${r.ratings.join(' → ')}`)); cards.append(c); return; }
     if(r.ending==='S'){ c.append(el('p','meta', r.mom ? '你選擇略過「去，還是留下？」這條線。' : '你選擇略過這一章。')); cards.append(c); return; }
-    const parts=[`重量：${r.ratings.join(' → ')}`];
+    const parts=[`在意程度：${r.ratings.join(' → ')}`];
     if(r.cope) parts.push(`一開始覺得：${COPE[r.cope]}`);
     c.append(el('p','meta',parts.join('　')));
     const ol=el('ol','path'); r.path.forEach(t=>ol.append(el('li','',esc(t)))); c.append(ol);
@@ -1144,7 +1439,8 @@ function detailCards(){
 function showResults(){
   const w=$('#resultWrap'); w.replaceChildren();
   const head=el('div'); head.style.display='grid'; head.style.gap='10px';
-  head.append(el('p','fine','社會情緒訓練'));
+  const logo=artImg('logotype','res-logo'); logo.alt='社會情緒訓練 Social and Emotional Training'; logo.removeAttribute('aria-hidden');
+  head.append(logo);
   head.append(el('h1','','這是你這一個學期走過的路。'));
   head.append(el('p','lead','這裡只整理你自己給的答案，不替你下結論。'));
   w.append(head);
@@ -1177,12 +1473,80 @@ function showResults(){
   det.append(ul); more.append(det);
   w.append(more);
 
-  const again=el('button','btn','再走一次'); again.type='button'; again.onclick=()=>{ show('intro'); $('#intro').scrollTop=0; $('#intro').classList.add('go'); };
+  const again=el('button','btn','再走一次'); again.type='button'; again.onclick=()=>{ show('intro'); window.introGo && window.introGo(1); $('#intro').classList.add('go'); };
   w.append(again);
   w.append(el('p','fine','「已讀的道歉」裡對方會不會回是隨機的。這是一件互動作品，不是心理測驗或診斷。如果有某個問題已經困住你很久，找信任的人或諮商師聊聊會有幫助。'));
   show('resultScreen'); $('#resultScreen').scrollTop=0;
 }
 
+/* pencil underline: one segment per line of text, each drawn after the one before it */
+let ulineDrawn=false;
+function drawUnderline(instant){
+  const u=$('#uline'), box=u.closest('.bubble'); if(!u || !box) return;
+  box.querySelectorAll('.useg').forEach(s=>s.remove());
+  const b=box.getBoundingClientRect(), rects=[...u.getClientRects()].filter(r=>r.width>2);
+  const total=rects.reduce((s,r)=>s+r.width,0); let off=0, delay=0;
+  rects.forEach(r=>{
+    const s=el('span','useg'); s.setAttribute('aria-hidden','true');
+    Object.assign(s.style,{left:(r.left-b.left-box.clientLeft)+'px', top:(r.bottom-b.top-box.clientTop-6)+'px', width:r.width+'px',
+      backgroundSize:total+'px 100%', backgroundPosition:(-off)+'px 0'});
+    const dur=instant ? 0 : 2.4*r.width/total;
+    s.style.transitionDuration=dur+'s'; s.style.transitionDelay=delay+'s';
+    box.append(s); off+=r.width; delay+=dur;
+    if(instant) s.classList.add('on'); else requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('on')));
+  });
+  ulineDrawn=true;
+}
+addEventListener('resize',()=>{ if(ulineDrawn) drawUnderline(true); });
+
+/* the prologue arrives as a whole page: swipe, wheel, arrow keys or a tap on the cue */
+{
+  const intro=$('#intro'), page2=$('#prologuePage'), pro=$('#prologue');
+  if(!RM) pro.classList.add('js'); else requestAnimationFrame(()=>drawUnderline(true));
+  let played=false;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  async function playPrologue(){
+    const kids=[...pro.children], show=k=>{ k.classList.add('shown'); k.scrollIntoView({block:'nearest',behavior:'smooth'}); };
+    await wait(1000); show(kids[0]); await wait(1200);
+    for(const k of kids.slice(1,4)){
+      const big=k.classList.contains('big');
+      const dots=el('p','bubble typing-b','<span></span><span></span><span></span>');
+      if(k.classList.contains('say')){ k.classList.add('is-typing'); k.append(dots); show(k); }
+      else { dots.classList.add('solo','shown'); k.before(dots); dots.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+      await wait(big ? 2800 : 2000);
+      dots.remove(); k.classList.remove('is-typing'); k.classList.remove('shown'); void k.offsetWidth; show(k);
+      if(big) setTimeout(()=>drawUnderline(false), 900);
+      await wait(big ? 3600 : 1400);
+    }
+    show(kids[4]); await wait(1200); show(kids[5]);
+    $('#startBtn').focus({preventScroll:true});
+  }
+  let busy=false;
+  const goPage=n=>{
+    if(busy || intro.classList.contains('p2')===(n===2)) return;
+    busy=true; setTimeout(()=>{ busy=false; }, RM ? 50 : 950);
+    intro.classList.toggle('p2', n===2);
+    page2.setAttribute('aria-hidden', n===2 ? 'false' : 'true');
+    $('#cover').setAttribute('aria-hidden', n===2 ? 'true' : 'false');
+    if(n===2){ page2.scrollTop=0; if(!played && !RM){ played=true; playPrologue(); } }
+  };
+  window.introGo=goPage;
+  $('#swipeHint').onclick=()=>goPage(2);
+  let y0=null;
+  intro.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; },{passive:true});
+  intro.addEventListener('touchend',e=>{
+    if(y0==null) return; const dy=e.changedTouches[0].clientY-y0; y0=null;
+    if(!intro.classList.contains('p2') && dy<-40) goPage(2);
+    else if(intro.classList.contains('p2') && dy>60 && page2.scrollTop<=0) goPage(1);
+  },{passive:true});
+  intro.addEventListener('wheel',e=>{
+    if(!intro.classList.contains('p2') && e.deltaY>15) goPage(2);
+    else if(intro.classList.contains('p2') && e.deltaY<-15 && page2.scrollTop<=0) goPage(1);
+  },{passive:true});
+  intro.addEventListener('keydown',e=>{
+    if(!intro.classList.contains('p2') && ['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); goPage(2); }
+  });
+}
 $('#startBtn').onclick = ()=>runAll(false);
 $('#startSkipBtn').onclick = ()=>runAll(true);
 
