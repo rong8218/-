@@ -320,6 +320,17 @@ svg.mini-c{width:100%;height:auto;display:block}
 .endpage:not(.gone) .end-text p:nth-child(2){animation-delay:.9s}
 .endpage:not(.gone) .end-text p:nth-child(3){animation-delay:1.8s}
 
+/* feedback: the one dark card on the page, so it is hard to miss */
+.fb{background:var(--accent);color:var(--on-accent);border:0;display:grid;gap:10px;padding:26px 22px}
+.fb h3{margin:0;font-size:20px;line-height:1.5}
+.fb-k{margin:0;font-size:12px;letter-spacing:.14em;opacity:.7}
+.fb-p{margin:0;font-size:15px;line-height:1.8;opacity:.9}
+.fb-btn{justify-self:stretch;text-align:center;margin-top:8px;background:var(--on-accent);color:var(--accent);border-radius:999px;padding:14px 20px;font-weight:700;font-size:16px;text-decoration:none}
+.fb-btn:hover{opacity:.85}
+.fb-s{margin:0;font-size:12px;opacity:.6;text-align:center}
+.fb-again{font-size:14px;color:var(--muted);margin:0}
+.fb-again a{color:var(--ink);font-weight:700;text-underline-offset:4px}
+
 /* results: the hand-lettered logo opens the page */
 .res-logo{justify-self:end;width:min(78%,280px);margin-bottom:20px}
 
@@ -1436,6 +1447,17 @@ function detailCards(){
   return det;
 }
 
+const FORM_URL='https://forms.gle/QgMXt7KNibeYvFdo9';
+function feedbackCard(){
+  const c=el('div','card fb');
+  c.append(el('p','fb-k','寫給作者'));
+  c.append(el('h3','','你有什麼感覺？'));
+  c.append(el('p','fb-p','如果你喜歡這個作品，歡迎留下回饋。你的每一則回饋對作者來說都很珍貴，也是這個作品持續成長的養分。'));
+  const a=el('a','fb-btn','留下一句話 →'); a.href=FORM_URL; a.target='_blank'; a.rel='noopener';
+  c.append(a);
+  c.append(el('p','fb-s','會在新分頁打開，填完回到這裡，結果還在。'));
+  return c;
+}
 function showResults(){
   const w=$('#resultWrap'); w.replaceChildren();
   const head=el('div'); head.style.display='grid'; head.style.gap='10px';
@@ -1459,6 +1481,7 @@ function showResults(){
   fin.append(artImg('circle','f-circle drawn'), artImg('figure-a','f-a'), artImg('figure-b','f-b'));
   w.append(fin);
   w.append(el('p','close','有些問題過去了，有些問題你帶著走。<br>它還會回來，回來的時候，你也不是原來的你了。'));
+  w.append(feedbackCard());
 
   const more=el('div','more');
   more.append(detailCards());
